@@ -29,7 +29,7 @@
       <image ifSubset="splash-screen:default" name="background">
          <origin>0.5 0.5</origin>
          <pos>0.5 0.5</pos>
-         <minSize>1 1</minSize>
+         <maxSize>1 1</maxSize>
          <path>./_inc/images/pixel/miku-splash.png</path>
       </image>
       <image name="progressbar">
