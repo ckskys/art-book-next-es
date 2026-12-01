@@ -33,6 +33,39 @@
       <splashProgressBarActiveColorEnd>333333</splashProgressBarActiveColorEnd>
       <splashProgressBarTextColor>ffffff</splashProgressBarTextColor>
    </variables>
+   <variables ifSubset="color-scheme:miku">
+      <!-- System View -->
+      <systemBackgroundColor>0A0E12</systemBackgroundColor>
+      <systemArtSaturation>1</systemArtSaturation>
+      <systemArtColor>ffffffdd</systemArtColor>
+      <systemLogoColor>39C5BB</systemLogoColor>
+      <!-- Gamelist View - List Variants -->
+      <gamelistListBackgroundColor>121A1F</gamelistListBackgroundColor>
+      <gamelistListTextlistBackgroundColor>081012</gamelistListTextlistBackgroundColor>
+      <gamelistListLogoColor>39C5BBcc</gamelistListLogoColor>
+      <gamelistListTextlistSelectedColor>7FF7E8</gamelistListTextlistSelectedColor>
+      <gamelistListTextlistUnselectedColor>8CD8D266</gamelistListTextlistUnselectedColor>
+      <gamelistListMetadataColor>A8FFF3</gamelistListMetadataColor>
+      <gamelistListMetadataIconColor>39C5BB88</gamelistListMetadataIconColor>
+      <gamelistListRatingColor>39C5BB99</gamelistListRatingColor>
+      <gamelistListDescriptionColor>D8F7F4</gamelistListDescriptionColor>
+      <!-- Menu View -->
+      <menuBackgroundColor>081012</menuBackgroundColor>
+      <menuSelectorColor>2E9E96</menuSelectorColor>
+      <!-- Screen View -->
+      <systemIndicatorColor>39C5BB</systemIndicatorColor>
+      <!-- Help System -->
+      <helpBackgroundColor>000000</helpBackgroundColor>
+      <helpIconColor>39C5BBcc</helpIconColor>
+      <helpTextColor>8CD8D2aa</helpTextColor>
+      <!-- Splash Screen -->
+      <splashBackgroundColor>0A0E12</splashBackgroundColor>
+      <splashProgressBarColor>1A232B</splashProgressBarColor>
+      <splashProgressBarColorEnd>1A232B</splashProgressBarColorEnd>
+      <splashProgressBarActiveColor>39C5BB</splashProgressBarActiveColor>
+      <splashProgressBarActiveColorEnd>39C5BB</splashProgressBarActiveColorEnd>
+      <splashProgressBarTextColor>7FF7E8</splashProgressBarTextColor>
+   </variables>
    <variables ifSubset="color-scheme:light">
       <!-- System View -->
       <systemBackgroundColor>000000</systemBackgroundColor>

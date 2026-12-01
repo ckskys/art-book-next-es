@@ -149,7 +149,9 @@ https://github.com/anthonycaccese/art-book-next-es
    ///
    -->
    <subset name="fonts" displayName="Fonts">
-      <include name="default" displayName="Default" />
+      <include name="pixel-cjk" displayName="Pixel (CJK)" />
+      <include name="pixel" displayName="Pixel (Latin)" />
+      <include name="default" displayName="Default (Roboto)" />
       <include name="custom" displayName="Custom" />
    </subset>
    <include>./fonts.xml</include>
@@ -173,6 +175,7 @@ https://github.com/anthonycaccese/art-book-next-es
    ///
    -->
    <subset name="color-scheme" displayName="Color Scheme">
+      <include name="miku" displayName="Miku (Pixel)" />
       <include name="default" displayName="Default" />
       <include name="light" displayName="Light" />
       <include name="steam-os" displayName="SteamOS" />
@@ -337,6 +340,7 @@ https://github.com/anthonycaccese/art-book-next-es
          <fontSize ifSubset="font-size:xlarge">0.05833333</fontSize><!-- 28 -->
          <fontPath>${fontBold}</fontPath>
          <color>ffffff</color>
+         <color ifSubset="color-scheme:miku">7FF7E8</color>
       </text>
       <text name="system-count" extra="true" ifSubset="system-count:on">
          <text>{system:total} ${lang.games}</text>
@@ -420,7 +424,7 @@ https://github.com/anthonycaccese/art-book-next-es
          <pos ifSubset="system-view-artwork:default|noir|nintendont|circuit|custom">0.5 0.5</pos>
          <pos ifSubset="system-view-artwork:outline">0.5 0.33</pos>
          <size>0.8 0.4</size>
-         <fontSize>0.1125</fontSize>
+         <fontSize>0.1</fontSize>
          <fontPath>${fontLogo}</fontPath>
          <forceUppercase>true</forceUppercase>
          <alignment>center</alignment>
@@ -454,6 +458,14 @@ https://github.com/anthonycaccese/art-book-next-es
             <animation property="scale" from="0" to="1" duration="350" mode="linear"/>
          </storyboard>
       </text>
+      <!-- Miku pixel artwork: static decoration, Miku scheme only -->
+      <image name="miku-artwork" extra="true" ifSubset="color-scheme:miku">
+         <origin>0.5 0.5</origin>
+         <pos>0.88 0.77</pos>
+         <size>0.16 0.16</size>
+         <path>./_inc/images/pixel/miku-art.png</path>
+         <zIndex>3</zIndex>
+      </image>
    </view>
    <view name="system" ifSubset="system-view-artwork:custom-fullscreen">
       <image name="system-artwork" extra="true">
@@ -548,12 +560,14 @@ https://github.com/anthonycaccese/art-book-next-es
          <fontPath>${fontBold}</fontPath>
          <alignment>left</alignment>
          <selectorColor>00000000</selectorColor>
+         <selectorColor ifSubset="color-scheme:miku">39C5BB33</selectorColor>
          <selectedColor>${gamelistListTextlistSelectedColor}</selectedColor>
          <primaryColor>${gamelistListTextlistUnselectedColor}</primaryColor>
          <secondaryColor>${gamelistListTextlistUnselectedColor}</secondaryColor>
          <scrollbarColor ifSubset="gamelist-view-artwork:boxart|logo|image,gamelist-view-metadata:off">ffffff11</scrollbarColor>
+         <scrollbarColor ifSubset="color-scheme:miku">39C5BB44</scrollbarColor>
          <scrollbarSize ifSubset="gamelist-view-artwork:boxart|logo|image,gamelist-view-metadata:off">0.01</scrollbarSize>
-         <scrollbarCorner ifSubset="gamelist-view-artwork:boxart|logo|image,gamelist-view-metadata:off">0.5</scrollbarCorner>
+         <scrollbarCorner ifSubset="gamelist-view-artwork:boxart|logo|image,gamelist-view-metadata:off">0</scrollbarCorner>
          <scrollbarAlignment ifSubset="gamelist-view-artwork:boxart|logo|image,gamelist-view-metadata:off">outer right</scrollbarAlignment>
          <scrollSound>./_inc/sounds/scroll.wav</scrollSound>
          <zIndex>5</zIndex>
@@ -599,7 +613,7 @@ https://github.com/anthonycaccese/art-book-next-es
          <path ifSubset="gamelist-view-artwork:boxart">{game:thumbnail}</path>
          <path ifSubset="gamelist-view-artwork:logo">{game:marquee}</path>
          <path ifSubset="gamelist-view-artwork:image-cropped|image">{game:image}</path>
-         <roundCorners ifSubset="gamelist-view-artwork:boxart|image">0.02</roundCorners>
+         <roundCorners ifSubset="gamelist-view-artwork:boxart|image">0</roundCorners>
          <autoFade>false</autoFade>
          <zIndex>3</zIndex>
       </image>
@@ -729,20 +743,25 @@ https://github.com/anthonycaccese/art-book-next-es
          <fontSize ifSubset="font-size:small|default|large">0.02916667</fontSize><!-- 14 -->
          <fontSize ifSubset="font-size:xlarge">0.0375</fontSize><!-- 18 -->
          <color>ffffff</color>
+         <color ifSubset="color-scheme:miku">39C5BB</color>
       </menuText>
       <menuText name="menufooter">
          <fontPath>${fontLight}</fontPath>
          <fontSize ifSubset="font-size:small|default|large">0.025</fontSize><!-- 12 -->
          <fontSize ifSubset="font-size:xlarge">0.03333333</fontSize><!-- 16 -->
          <color>ffffff77</color>
+         <color ifSubset="color-scheme:miku">8CD8D266</color>
       </menuText>
       <menuText name="menutext">
          <fontPath>${fontBold}</fontPath>
          <fontSize ifSubset="font-size:small|default|large">0.03333333</fontSize><!-- 16 -->
          <fontSize ifSubset="font-size:xlarge">0.04166667</fontSize><!-- 20 -->
          <color>ffffff77</color>
+         <color ifSubset="color-scheme:miku">8CD8D277</color>
          <separatorColor>00000000</separatorColor>
+         <separatorColor ifSubset="color-scheme:miku">25332E</separatorColor>
          <selectedColor>ffffff</selectedColor>
+         <selectedColor ifSubset="color-scheme:miku">FFFFFF</selectedColor>
          <selectorColor>${menuSelectorColor}</selectorColor>
       </menuText>
       <menuTextSmall name="menutextsmall">
@@ -750,13 +769,16 @@ https://github.com/anthonycaccese/art-book-next-es
          <fontSize ifSubset="font-size:small|default|large">0.025</fontSize><!-- 12 -->
          <fontSize ifSubset="font-size:xlarge">0.0375</fontSize><!-- 18 -->
          <color>ffffff77</color>
+         <color ifSubset="color-scheme:miku">8CD8D277</color>
       </menuTextSmall>
       <menuGroup name="menugroup">
          <fontPath>${fontRegular}</fontPath>
          <fontSize ifSubset="font-size:small|default|large">0.03333333</fontSize><!-- 16 -->
          <fontSize ifSubset="font-size:xlarge">0.04166667</fontSize><!-- 20 -->
          <color>ffffff</color>
+         <color ifSubset="color-scheme:miku">39C5BB</color>
          <separatorColor>ffffff99</separatorColor>
+         <separatorColor ifSubset="color-scheme:miku">39C5BB99</separatorColor>
          <backgroundColor>00000000</backgroundColor>
          <lineSpacing>2</lineSpacing>
       </menuGroup>
@@ -766,7 +788,7 @@ https://github.com/anthonycaccese/art-book-next-es
       </menuTextEdit>
       <menuBackground name="menubg">
          <color>${menuBackgroundColor}</color>
-         <cornerSize>20 20</cornerSize>
+         <cornerSize>0 0</cornerSize>
       </menuBackground>
       <menuIcons name="menuicons">
          <iconSystem>./_inc/images/menu-icon-system.svg</iconSystem>
@@ -785,6 +807,14 @@ https://github.com/anthonycaccese/art-book-next-es
          <iconShutdown>./_inc/images/menu-icon-shutdown.svg</iconShutdown>
          <iconFastShutdown>./_inc/images/menu-icon-shutdown.svg</iconFastShutdown>
       </menuIcons>
+      <!-- Miku pixel artwork: static decoration, Miku scheme only -->
+      <image name="miku-artwork" extra="true" ifSubset="color-scheme:miku">
+         <origin>0.5 0.5</origin>
+         <pos>0.87 0.72</pos>
+         <size>0.22 0.22</size>
+         <path>./_inc/images/pixel/miku-art.png</path>
+         <zIndex>3</zIndex>
+      </image>
    </view>
 
    <!--

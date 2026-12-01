@@ -1,0 +1,4 @@
+dist/
+__pycache__/
+.agent-teams/
+docs/_tmp_*
